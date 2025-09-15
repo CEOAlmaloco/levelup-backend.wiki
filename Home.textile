@@ -1,0 +1,126 @@
+Wiki – Backend LevelUp Gamer
+
+## 1. Introducción
+
+LevelUp Gamer es un sistema backend desarrollado para administrar el **catálogo de videojuegos, usuarios, pedidos y pagos**.
+El backend está construido sobre **Java 21 + Spring Boot + microservicios**, con comunicación interna vía **OpenFeign**, y base de datos en **H2/Oracle/MySQL** (según entorno).
+
+---
+
+## 2. Arquitectura
+
+* **Estilo**: Microservicios.
+* **Servicios principales**:
+
+  * **msvc-usuario** → Registro, login, roles (cliente, admin).
+  * **msvc-producto** → Gestión de videojuegos, consolas y accesorios.
+  * **msvc-inventario** → Control de stock.
+  * **msvc-factura** → Gestión de compras y boletas.
+  * **msvc-detalle** → Relación entre factura y productos.
+
+Comunicación:
+
+* HTTP/REST con **OpenFeign**.
+* Documentación de API: **OpenAPI (Swagger)**.
+* HATEOAS implementado para hipervínculos entre recursos.
+
+---
+
+## 3. Tecnologías
+
+* **Lenguaje**: 
+* **Framework**: 
+* **Persistencia**: Spring Data JPA + H2 (dev) / Oracle o MySQL (prod)
+* **Clientes HTTP**: 
+* **Testing**:
+* **Control de versiones**: GitHub
+* **Documentación API**: 
+
+---
+
+## 4. Estructura de Carpetas
+
+Ejemplo de cada microservicio:
+---
+
+## 5. Base de Datos
+
+Cada microservicio mantiene su propia base de datos (patrón Database per Service).
+Ejemplo – **msvc-producto**:
+
+**Tabla `producto`**
+
+| Campo     | Tipo        | Descripción                     |
+| --------- | ----------- | ------------------------------- |
+| id        | BIGINT (PK) | Identificador único             |
+| nombre    | VARCHAR     | Nombre del producto             |
+| precio    | DECIMAL     | Precio unitario                 |
+| categoria | VARCHAR     | Consola, juego, accesorio, etc. |
+| stock     | INT         | Cantidad en inventario          |
+
+---
+
+## 6. Endpoints (ejemplo)
+
+### msvc-usuario
+
+* `POST /usuarios` → Crear usuario
+* `POST /usuarios/login` → Autenticación
+* `GET /usuarios/{id}` → Obtener perfil
+
+### msvc-producto
+
+* `GET /productos` → Listar productos
+* `GET /productos/{id}` → Obtener detalle
+* `POST /productos` → Crear producto (admin)
+* `PUT /productos/{id}` → Editar producto
+* `DELETE /productos/{id}` → Eliminar producto
+
+### msvc-factura
+
+* `POST /facturas` → Crear factura con detalles
+* `GET /facturas/{id}` → Consultar factura
+
+---
+
+## 7. Seguridad
+
+* Autenticación con **JWT**.
+* Roles:
+
+  * **ADMIN**: CRUD completo en productos, usuarios y reportes.
+  * **CLIENTE**: Crear pedidos, consultar historial, modificar perfil.
+* Validaciones en DTOs usando `javax.validation`.
+* Manejo centralizado de excepciones con `@ControllerAdvice`.
+
+---
+
+## 8. Testing
+
+* **Unitarios**: Servicios y Repositorios (Mockito + JUnit).
+* **Integración**: Controladores con `MockMvc`.
+* **Cobertura**: mínimo 80%.
+
+---
+
+## 9. Despliegue
+
+* **Local**: H2 embebido.
+* **Producción**:
+
+  * BD Oracle/MySQL.
+  * Despliegue en contenedores **Docker**.
+  * Orquestación con **Kubernetes (opcional)**.
+
+---
+
+## 10. Buenas prácticas
+
+* Usar DTOs para exponer datos, nunca entidades directamente.
+* Manejo de errores uniforme con códigos HTTP.
+* Versionamiento de APIs (`/api/v1/...`).
+* Documentar endpoints en Swagger.
+
+---
+
+¿Quieres que te lo prepare en **formato Markdown (.md)** listo para subirlo directo a la **Wiki de GitHub** 📘, o prefieres que lo arme en **Word/PDF** como documentación formal?
